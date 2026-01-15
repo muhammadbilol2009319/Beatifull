@@ -11,7 +11,7 @@ class Product(models.Model):
     name = models.CharField(max_length=100)
     img = models.ImageField(upload_to='products')
     text = models.TextField()
-
+    price = models.IntegerField()
     def __str__(self):
         return self.name
 class About(models.Model):

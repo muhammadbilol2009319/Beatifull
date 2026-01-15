@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container d-flex justify-content-center mt-5">
+    <div class="card shadow p-4" style="width: 450px;">
+        <h3 class="text-center mb-4">Mahsulotni yangilash</h3>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="d-flex justify-content-between mt-3">
+                <button type="submit" class="btn btn-success btn-lg">
+                    Saqlash
+                </button>
+                <a href="{% url 'detail' product.id %}" class="btn btn-secondary btn-lg">
+                    Orqaga
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
